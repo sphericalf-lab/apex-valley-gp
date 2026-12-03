@@ -72,7 +72,7 @@ export function buildTrack(def) {
     const b = samples[(i + 1) % m];
     const cross = a.tx * b.ty - a.ty * b.tx;
     const dot = a.tx * b.tx + a.ty * b.ty;
-    const ds = Math.max(1, (samples[(i + 1) % m].s - samples[(i - 1) % m].s + length) % length);
+    const ds = Math.max(1, (samples[(i + 1) % m].s - samples[(i - 1 + m) % m].s + length) % length);
     samples[i].curve = Math.atan2(cross, dot) / ds;
   }
   // Smooth curvature over a short window so AI braking targets are stable.
